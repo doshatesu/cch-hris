@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Compensatory Time Off</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+    <style>
+        .cto-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+        }
+        .cto-section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        .emp-box-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .emp-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            padding: 0.85rem 1rem;
+            min-height: 82px;
+        }
+        .emp-box label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+        .emp-box input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+        }
+        .cto-divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 1.5rem 0;
+        }
+        .cto-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        .btn-cancel {
+            padding: 0.65rem 1.4rem;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-submit-cto {
+            padding: 0.65rem 1.65rem;
+            border: none;
+            border-radius: 8px;
+            background: #009c4d;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-submit-cto:hover {
+            background: #008240;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">COMPENSATORY TIME OFF</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Compensatory Form</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="ctoForm" class="cto-card">
+                    <div class="cto-section-title">Employee Information</div>
+                    <div class="emp-box-grid">
+                        <div class="emp-box">
+                            <label>Employee Name</label>
+                            <input type="text" id="employee_name" name="employee_name" readonly placeholder="Auto-filled">
+                        </div>
+                        <div class="emp-box">
+                            <label>Office / Department</label>
+                            <input type="text" id="dept_section" name="dept_section" placeholder="Enter office/department" required>
+                        </div>
+                        <div class="emp-box">
+                            <label>Position</label>
+                            <input type="text" id="position" name="position" placeholder="Enter position" required>
+                        </div>
+                    </div>
+
+                    <hr class="cto-divider">
+
+                    <div class="cto-section-title">Details</div>
+                    <div class="grid-row cols-3">
+                        <div class="field">
+                            <label>Date of Duty</label>
+                            <input type="date" id="date_of_duty" name="date_of_duty" required>
+                        </div>
+                        <div class="field">
+                            <label>Change To (Date)</label>
+                            <input type="date" id="change_to_date" name="change_to_date" required>
+                        </div>
+                        <div class="field">
+                            <label>No. of Hours</label>
+                            <input type="number" step="0.01" min="0.5" id="no_of_hours" name="no_of_hours" placeholder="e.g., 8" required>
+                        </div>
+                    </div>
+
+                    <hr class="cto-divider">
+
+                    <div class="cto-footer">
+                        <a href="../pds/index.html" class="btn-cancel">Cancel</a>
+                        <button type="submit" class="btn-submit-cto">SUBMIT APPLICATION</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/compensatory-time-off.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Family Background</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Family Background</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="familyForm">
+                    <!-- Spouse's Details -->
+                    <section class="form-card">
+                        <div class="card-subhead">Spouse's Details</div>
+                        <div class="grid-row cols-4">
+                            <div class="field">
+                                <label for="spouse_surname">Surname</label>
+                                <input type="text" id="spouse_surname">
+                            </div>
+                            <div class="field">
+                                <label for="spouse_first_name">First Name</label>
+                                <input type="text" id="spouse_first_name">
+                            </div>
+                            <div class="field">
+                                <label for="spouse_middle_name">Middle Name</label>
+                                <input type="text" id="spouse_middle_name">
+                            </div>
+                            <div class="field">
+                                <label for="spouse_name_extension">Name Extension</label>
+                                <input type="text" id="spouse_name_extension">
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-2">
+                            <div class="field">
+                                <label for="spouse_occupation">Occupation</label>
+                                <input type="text" id="spouse_occupation">
+                            </div>
+                            <div class="field">
+                                <label for="spouse_employer">Employer / Business Name</label>
+                                <input type="text" id="spouse_employer">
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-2">
+                            <div class="field">
+                                <label for="spouse_business_addr">Business Address</label>
+                                <input type="text" id="spouse_business_addr">
+                            </div>
+                            <div class="field">
+                                <label for="spouse_contact_no">Contact No.</label>
+                                <input type="text" id="spouse_contact_no">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Children's Information -->
+                    <section class="form-card">
+                        <div class="card-subhead-row">
+                            <div class="card-subhead" style="margin-bottom:0;">Children's Information</div>
+                            <button type="button" class="btn-add-child" id="addChildBtn">Add Child</button>
+                        </div>
+                        <div id="childrenList">
+                            <!-- Child rows added dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Father & Mother Side-by-Side -->
+                    <div class="two-card-row">
+                        <section class="form-card">
+                            <div class="card-subhead">Father's Information</div>
+                            <div class="grid-row cols-2">
+                                <div class="field">
+                                    <label for="father_surname">Surname</label>
+                                    <input type="text" id="father_surname">
+                                </div>
+                                <div class="field">
+                                    <label for="father_first_name">First Name</label>
+                                    <input type="text" id="father_first_name">
+                                </div>
+                            </div>
+                            <div class="grid-row cols-2">
+                                <div class="field">
+                                    <label for="father_middle_name">Middle Name</label>
+                                    <input type="text" id="father_middle_name">
+                                </div>
+                                <div class="field">
+                                    <label for="father_name_extension">Name Extension</label>
+                                    <input type="text" id="father_name_extension">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="form-card">
+                            <div class="card-subhead">Mother's Maiden Name</div>
+                            <div class="grid-row cols-2">
+                                <div class="field">
+                                    <label for="mother_surname">Surname</label>
+                                    <input type="text" id="mother_surname">
+                                </div>
+                                <div class="field">
+                                    <label for="mother_first_name">First Name</label>
+                                    <input type="text" id="mother_first_name">
+                                </div>
+                            </div>
+                            <div class="grid-row cols-2">
+                                <div class="field">
+                                    <label for="mother_middle_name">Middle Name</label>
+                                    <input type="text" id="mother_middle_name">
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="personal-info.html" class="btn-back">Back to Personal Info</a>
+                        <div class="footer-right">
+                            <button type="button" class="btn-draft" id="saveDraftBtn">Save Draft</button>
+                            <button type="submit" class="btn-save-next">Save &amp; Next Section</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/pds-family.js"></script>
+</body>
+</html>

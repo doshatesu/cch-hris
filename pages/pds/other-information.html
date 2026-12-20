@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Other Information</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+    <style>
+        .inline-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.65rem;
+        }
+        .inline-row input[type="text"] {
+            flex: 1;
+            padding: 0.6rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            font-size: 0.875rem;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+        .inline-row input[type="text"]:focus {
+            background-color: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+        .inline-row input[type="text"]::placeholder {
+            color: #94a3b8;
+        }
+
+        .q-block {
+            margin-bottom: 1.15rem;
+        }
+        .q-block:last-child {
+            margin-bottom: 0;
+        }
+        .q-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.45rem;
+            line-height: 1.4;
+        }
+        .q-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+            padding-left: 1rem;
+        }
+        .radio-opt {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+        }
+        .q-detail-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .q-detail-group input[type="text"],
+        .q-detail-group input[type="date"] {
+            padding: 0.45rem 0.65rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            min-width: 190px;
+        }
+        .q-detail-group input[type="date"] {
+            min-width: 145px;
+        }
+        .list-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .list-card-header .card-subhead {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Other Information</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="otherInfoForm">
+                    <!-- 1. Special Skills & Hobbies -->
+                    <section class="form-card">
+                        <div class="list-card-header">
+                            <div class="card-subhead">Special Skill &amp; Hobbies</div>
+                            <button type="button" class="btn-add-child" id="addSkillBtn">Add Another Skill</button>
+                        </div>
+                        <div id="skillsList"></div>
+                    </section>
+
+                    <!-- 2. Non-Academic Distinctions / Recognition -->
+                    <section class="form-card">
+                        <div class="list-card-header">
+                            <div class="card-subhead">Non-Academic Distinctions / Recognition (Write in full)</div>
+                            <button type="button" class="btn-add-child" id="addRecognitionBtn">Add Another Recognition</button>
+                        </div>
+                        <div id="recognitionsList"></div>
+                    </section>
+
+                    <!-- 3. Membership in Association / Organization -->
+                    <section class="form-card">
+                        <div class="list-card-header">
+                            <div class="card-subhead">Membership in Association / Organization (Write in full)</div>
+                            <button type="button" class="btn-add-child" id="addMembershipBtn">Add Another Membership</button>
+                        </div>
+                        <div id="membershipsList"></div>
+                    </section>
+
+                    <!-- Q34: Consanguinity / Affinity -->
+                    <section class="form-card">
+                        <div class="q-label">
+                            Are you related by consanguinity or affinity to the appointing or recommending authority, or to the chief of bureau or office or to the person who has immediate supervision over you in the Office, Bureau or Department where you will be appointed,
+                        </div>
+
+                        <div class="q-block" style="padding-left:0.75rem;">
+                            <div class="q-label">a. within the third degree?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_34a" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_34a" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_34a"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block" style="padding-left:0.75rem;">
+                            <div class="q-label">b. within the fourth degree (for Local Government Unit - Career Employees)?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_34b" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_34b" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_34b"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Q35: Administrative / Criminal -->
+                    <section class="form-card">
+                        <div class="q-block">
+                            <div class="q-label">a. Have you ever been found guilty of any administrative offense?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_35a" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_35a" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_35a"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">b. Have you been criminally charged before any court?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_35b" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_35b" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_35b"></span>
+                                <span class="q-detail-group">Date Filed: <input type="date" id="df_35b"></span>
+                                <span class="q-detail-group">Status of Case/s: <input type="text" id="cs_35b"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Q36 & Q37: Conviction & Separation -->
+                    <section class="form-card">
+                        <div class="q-block">
+                            <div class="q-label">Have you ever been convicted of any crime or violation of any law, decree, ordinance or regulation by any court or tribunal?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_36" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_36" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_36"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">Have you ever been separated from the service in any of the following modes: resignation, retirement, dropped from the rolls, dismissal, termination, end of term, finished contract or phased out (abolition) in the public or private sector?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_37" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_37" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_37"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Q38: Election Candidacy & Campaign -->
+                    <section class="form-card">
+                        <div class="q-block">
+                            <div class="q-label">a. Have you ever been a candidate in a national or local election held within the last year (except Barangay election)?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_38a" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_38a" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_38a"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">b. Have you resigned from the government service during the three (3)-month period before the last election to promote/actively campaign for a national or local candidate?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_38b" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_38b" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details: <input type="text" id="d_38b"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Q39: Immigrant / Permanent Resident -->
+                    <section class="form-card">
+                        <div class="q-block">
+                            <div class="q-label">Have you acquired the status of an immigrant or permanent resident of another country?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_39" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_39" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, give details (Country): <input type="text" id="d_39"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Q40: Indigenous, Disability, Solo Parent -->
+                    <section class="form-card">
+                        <div class="q-label" style="margin-bottom:0.85rem;">
+                            Pursuant to: (a) Indigenous People's Act (RA 8371); (b) Magna Carta for Disabled Persons (RA 7277, as amended); and (c) Expanded Solo Parents Welfare Act (RA 11861), please answer the following items:
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">a. Are you a member of any indigenous group?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_40a" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_40a" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, please specify: <input type="text" id="d_40a"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">b. Are you a person with disability?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_40b" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_40b" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, please specify: <input type="text" id="d_40b"></span>
+                            </div>
+                        </div>
+
+                        <div class="q-block">
+                            <div class="q-label">c. Are you a solo parent?</div>
+                            <div class="q-controls">
+                                <label class="radio-opt"><input type="radio" name="q_40c" value="YES"> YES</label>
+                                <label class="radio-opt"><input type="radio" name="q_40c" value="NO" checked> NO</label>
+                                <span class="q-detail-group">If Yes, please specify: <input type="text" id="d_40c"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- References -->
+                    <section class="form-card">
+                        <div class="list-card-header">
+                            <div>
+                                <div class="card-subhead">REFERENCES</div>
+                                <div style="font-size:0.78rem; color:#475569;">(Person not related by consanguinity or affinity to applicant / appointee)</div>
+                            </div>
+                            <button type="button" class="btn-add-child" id="addRefBtn">+ Add Another Reference</button>
+                        </div>
+                        <div id="referencesList"></div>
+                    </section>
+
+                    <div class="form-footer">
+                        <a href="voluntary-work.html" class="btn-back">Back to Voluntary Work</a>
+                        <div class="footer-right">
+                            <button type="button" class="btn-draft" id="saveDraftBtn">Save Draft</button>
+                            <button type="submit" class="btn-save-next">Save &amp; Finish PDS</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/pds/pds-other.js"></script>
+</body>
+</html>

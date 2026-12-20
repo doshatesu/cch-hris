@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Learning &amp; Development</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Learning and Development (L&amp;D) Interventions/Training Programs Attended</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="ldForm">
+                    <div id="ldList">
+                        <!-- Dynamic L&D cards -->
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:1.5rem;">
+                        <button type="button" class="btn-add-child" id="addLdBtn" style="padding:0.65rem 1.35rem; font-size:0.85rem;">
+                            + Add Another L&amp;D / Training
+                        </button>
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="work-experience.html" class="btn-back">Back to Work Experience</a>
+                        <div class="footer-right">
+                            <button type="button" class="btn-draft" id="saveDraftBtn">Save Draft</button>
+                            <button type="submit" class="btn-save-next">Save &amp; Next Section</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/pds/pds-ld.js"></script>
+</body>
+</html>

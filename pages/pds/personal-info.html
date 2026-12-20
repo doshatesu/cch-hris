@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Personal Information</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Personal Information</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="personalInfoForm">
+                    <!-- Card 1: Name, Birth & Physical -->
+                    <section class="form-card">
+                        <div class="grid-row cols-name">
+                            <div class="field">
+                                <label for="first_name">First Name</label>
+                                <input type="text" id="first_name" required>
+                            </div>
+                            <div class="field">
+                                <label for="middle_name">Middle Name</label>
+                                <input type="text" id="middle_name">
+                            </div>
+                            <div class="field">
+                                <label for="last_name">Last Name</label>
+                                <input type="text" id="last_name" required>
+                            </div>
+                            <div class="field">
+                                <label for="name_extension">Suffix</label>
+                                <input type="text" id="name_extension" placeholder="Jr., Sr.">
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-birth">
+                            <div class="field">
+                                <label for="date_of_birth">Date of Birth</label>
+                                <input type="date" id="date_of_birth">
+                            </div>
+                            <div class="field">
+                                <label for="place_of_birth">Place of Birth</label>
+                                <input type="text" id="place_of_birth">
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-phys">
+                            <div class="field">
+                                <label for="height_m">Height</label>
+                                <input type="text" id="height_m" placeholder="m">
+                            </div>
+                            <div class="field">
+                                <label for="weight_kg">Weight</label>
+                                <input type="text" id="weight_kg" placeholder="kg">
+                            </div>
+                            <div class="field">
+                                <label for="blood_type">Blood Type</label>
+                                <input type="text" id="blood_type" placeholder="O+, A+">
+                            </div>
+                            <div class="field">
+                                <label for="sex_at_birth">Sex at Birth</label>
+                                <select id="sex_at_birth">
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="civil_status">Civil Status</label>
+                                <select id="civil_status">
+                                    <option value="">Select</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="Separated">Separated</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Card 2: Government IDs -->
+                    <section class="form-card">
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <label for="philhealth_no">PhilHealth Number</label>
+                                <input type="text" id="philhealth_no">
+                            </div>
+                            <div class="field">
+                                <label for="philsys_no">PhylSys ID Number</label>
+                                <input type="text" id="philsys_no">
+                            </div>
+                            <div class="field">
+                                <label for="tin_no">TIN NO.</label>
+                                <input type="text" id="tin_no">
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <label for="agency_employee_no">Agency Employee No.</label>
+                                <input type="text" id="agency_employee_no">
+                            </div>
+                            <div class="field">
+                                <label for="umid_id_no">Umid ID No.</label>
+                                <input type="text" id="umid_id_no">
+                            </div>
+                            <div class="field">
+                                <label for="pagibig_id_no">Pag-Ibig ID No.</label>
+                                <input type="text" id="pagibig_id_no">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Card 3: Citizenship, Addresses & Contacts -->
+                    <section class="form-card">
+                        <div class="grid-row cols-2" style="margin-bottom: 1.15rem;">
+                            <div class="field">
+                                <label for="citizenship">Citizenship <span style="font-weight:400;color:#475569;">(e.g., Filipino, Dual Citizenship - By Birth)</span></label>
+                                <input type="text" id="citizenship" placeholder="e.g., Filipino">
+                            </div>
+                        </div>
+
+                        <div class="section-mini-title">Residential Address</div>
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <input type="text" id="res_house">
+                                <span class="sub-label">House/Block/Lot No</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="res_street">
+                                <span class="sub-label">Street</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="res_subdivision">
+                                <span class="sub-label">Subdivision /Village</span>
+                            </div>
+                        </div>
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <input type="text" id="res_brgy">
+                                <span class="sub-label">Barangay</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="res_city">
+                                <span class="sub-label">City/ Municipality</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="res_prov">
+                                <span class="sub-label">Province</span>
+                            </div>
+                        </div>
+
+                        <div class="section-mini-title">Permanent Address</div>
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <input type="text" id="perm_house">
+                                <span class="sub-label">House/Block/Lot No</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="perm_street">
+                                <span class="sub-label">Street</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="perm_subdivision">
+                                <span class="sub-label">Subdivision /Village</span>
+                            </div>
+                        </div>
+                        <div class="grid-row cols-3">
+                            <div class="field">
+                                <input type="text" id="perm_brgy">
+                                <span class="sub-label">Barangay</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="perm_city">
+                                <span class="sub-label">City/ Municipality</span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="perm_prov">
+                                <span class="sub-label">Province</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-row cols-3" style="margin-top:0.65rem;">
+                            <div class="field">
+                                <label for="telephone_no">Telephone No.</label>
+                                <input type="text" id="telephone_no">
+                            </div>
+                            <div class="field">
+                                <label for="mobile_no">Mobile No.</label>
+                                <input type="text" id="mobile_no">
+                            </div>
+                            <div class="field">
+                                <label for="email_address">E-mail Address (If any)</label>
+                                <input type="email" id="email_address">
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="form-footer">
+                        <a href="index.html" class="btn-back">Back to PDS Overview</a>
+                        <div class="footer-right">
+                            <button type="button" class="btn-draft" id="saveDraftBtn">Save Draft</button>
+                            <button type="submit" class="btn-save-next">Save &amp; Next Section</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/pds-personal.js"></script>
+</body>
+</html>

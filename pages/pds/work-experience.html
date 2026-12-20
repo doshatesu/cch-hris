@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Work Experience</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Work Experience</div>
+                <p style="font-size:0.78rem; color:#334155; margin:-0.4rem 0 0.9rem;">
+                    (Include private employment. Start from your recent work) Description of duties should be indicated in the attached Work Experience sheet.
+                </p>
+
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="workExpForm">
+                    <div id="workExpList">
+                        <!-- Dynamic work experience cards -->
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:1.5rem;">
+                        <button type="button" class="btn-add-child" id="addWorkBtn" style="padding:0.65rem 1.35rem; font-size:0.85rem;">
+                            + Add Another Work Experience
+                        </button>
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="civil-service-eligibility.html" class="btn-back">Back to Civil Service Eligibility</a>
+                        <div class="footer-right">
+                            <button type="button" class="btn-draft" id="saveDraftBtn">Save Draft</button>
+                            <button type="submit" class="btn-save-next">Save &amp; Next Section</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/pds/pds-work.js"></script>
+</body>
+</html>

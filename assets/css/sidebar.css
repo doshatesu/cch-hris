@@ -1,0 +1,147 @@
+/* ================= APP SHELL (SIDEBAR + MAIN) ================= */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-area {
+    flex: 1;
+    margin-left: 72px; /* matches collapsed sidebar width */
+    min-width: 0;
+    transition: margin-left 0.25s ease;
+}
+
+body.sidebar-open .main-area {
+    margin-left: 268px;
+}
+
+/* ================= COLLAPSIBLE SIDEBAR ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 72px;
+    background: #1a2433;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    z-index: 200;
+    overflow: hidden;
+    transition: width 0.25s ease;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.18);
+}
+
+.sidebar:hover,
+body.sidebar-open .sidebar {
+    width: 268px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sidebar-logo-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar-logo-wrap img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.sidebar-brand-text {
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar:hover .sidebar-brand-text,
+body.sidebar-open .sidebar-brand-text {
+    opacity: 1;
+}
+
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 0;
+    gap: 0.2rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.72rem 24px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.25;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.sidebar-link svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar-label {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: normal;
+    min-width: 185px;
+}
+
+.sidebar:hover .sidebar-label,
+body.sidebar-open .sidebar-label {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0.6rem 0;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    body.sidebar-open .main-area {
+        margin-left: 72px;
+    }
+}

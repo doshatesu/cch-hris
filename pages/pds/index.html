@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Personal Data Sheet</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">PERSONAL DATA SHEET</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="pds-container">
+                <!-- Profile Completion Bar -->
+                <section class="completion-card">
+                    <div class="completion-header">
+                        Profile Completion: <span class="completion-pct" id="completionPct">0% Completed</span>
+                    </div>
+                    <div class="progress-segments" id="progressSegments">
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                        <div class="progress-seg"></div>
+                    </div>
+                    <p class="completion-note">Please fill out all required sections of your Personal Data Sheet</p>
+                </section>
+
+                <!-- 4x2 Section Cards -->
+                <section class="pds-grid" id="pdsGrid">
+                    <!-- Loaded dynamically by assets/js/pds-overview.js -->
+                </section>
+
+                <!-- Bottom Action Buttons -->
+                <section class="pds-actions">
+                    <input type="file" id="signatureInput" accept="image/png,image/jpeg" hidden>
+                    <button type="button" class="btn-action-outline" id="uploadSigBtn">
+                        Upload E-signature
+                    </button>
+                    <button type="button" class="btn-action-primary" id="downloadPdsBtn">
+                        Download PDS Form
+                    </button>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/pds-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #eef2f7;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+/* ================= TOP NAVBAR ================= */
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 0.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #020617;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #e5e1eb;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    width: 240px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.85rem;
+    color: #1e293b;
+}
+
+.search-box svg {
+    color: #334155;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    background: #f1f5f9;
+}
+
+.nav-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d4d4d4;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    cursor: pointer;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.dashboard-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 2.5rem;
+}
+
+/* ================= HERO PROFILE BANNER ================= */
+.profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    background:
+        linear-gradient(90deg, rgba(252, 224, 193, 0.98) 0%, rgba(252, 224, 193, 0.90) 40%, rgba(252, 224, 193, 0.45) 62%, rgba(255, 255, 255, 0.25) 100%),
+        url('../images/cch-bg.jpg') right center / cover no-repeat,
+        #fce0c1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.profile-avatar {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: #d4d4d4;
+    border: 5px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    flex-shrink: 0;
+}
+
+.profile-info {
+    line-height: 1.28;
+}
+
+.profile-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #020617;
+    margin-bottom: 0.2rem;
+}
+
+.profile-meta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #86efac;
+    color: #14532d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-top: 0.75rem;
+}
+
+.status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+}
+
+/* ================= 2x2 DASHBOARD GRID ================= */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #020617;
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.01em;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: -0.7rem;
+    margin-bottom: 0.9rem;
+}
+
+/* ================= CARD 1: REQUEST STATUS ================= */
+.request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.request-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.request-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.req-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.req-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.req-icon.orange { background: #fed7aa; color: #c2410c; }
+.req-icon.green  { background: #bbf7d0; color: #15803d; }
+.req-icon.blue   { background: #dbeafe; color: #1d4ed8; }
+
+.req-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.req-date {
+    font-size: 0.73rem;
+    color: #475569;
+}
+
+.badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge-pending  { background: #fef08a; color: #a16207; }
+.badge-approved { background: #86efac; color: #166534; }
+.badge-complete { background: #dbeafe; color: #1e40af; }
+
+.btn-outline {
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+    transition: background 0.15s;
+}
+
+.btn-outline:hover {
+    background: #f8fafc;
+}
+
+/* ================= CARD 2: CALENDAR & SCHEDULE ================= */
+.calendar-layout {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.calendar-widget {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem;
+    flex: 1.25;
+}
+
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    gap: 0.25rem;
+}
+
+.cal-nav {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+}
+
+.cal-nav:hover {
+    background: #f1f5f9;
+}
+
+.cal-selects {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.cal-selects select {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.2rem 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 0.2rem;
+    font-size: 0.75rem;
+}
+
+.cal-day-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748b;
+    padding-bottom: 0.25rem;
+}
+
+.cal-cell {
+    padding: 0.32rem 0;
+    border-radius: 6px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.cal-cell.muted {
+    color: #cbd5e1;
+}
+
+.cal-cell.selected {
+    background: #1e293b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.schedule-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding-top: 0.6rem;
+}
+
+.legend-item {
+    border-left: 5px solid #22c55e;
+    padding-left: 0.65rem;
+}
+
+.legend-item.leave    { border-color: #f59e0b; }
+.legend-item.upcoming { border-color: #6366f1; }
+
+.legend-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+}
+
+.legend-time {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 0.12rem;
+}
+
+/* ================= CARD 3: DAILY TIME RECORD ================= */
+.dtr-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.dtr-stat-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #020617;
+}
+
+.dtr-stat-lbl {
+    font-size: 0.68rem;
+    color: #475569;
+}
+
+.dtr-table-wrap {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+    flex: 1;
+}
+
+.dtr-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-top: 1.9rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.dtr-box {
+    background: #efefef;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    min-height: 115px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.dtr-col {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-align: center;
+    color: #0f172a;
+}
+
+.dtr-col:first-child {
+    border-right: 1px solid #cbd5e1;
+}
+
+/* ================= CARD 4: ANNOUNCEMENTS ================= */
+.announcement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.announcement-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+}
+
+.announcement-info {
+    font-size: 0.8rem;
+    color: #334155;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-layout {
+        flex-direction: column;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+    }
+
+    .profile-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+}

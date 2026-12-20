@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Application for Leave</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+    <style>
+        .leave-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+        }
+        .leave-section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        .emp-box-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .emp-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            padding: 0.85rem 1rem;
+            min-height: 82px;
+        }
+        .emp-box label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+        .emp-box input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+        }
+        .leave-divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 1.5rem 0;
+        }
+        .leave-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        .btn-cancel {
+            padding: 0.65rem 1.4rem;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-submit-leave {
+            padding: 0.65rem 1.65rem;
+            border: none;
+            border-radius: 8px;
+            background: #009c4d;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-submit-leave:hover {
+            background: #008240;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">APPLICATION FOR LEAVE</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Leave Application Form</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <form id="leaveForm" class="leave-card">
+                    <div class="leave-section-title">Employee Information</div>
+                    <div class="emp-box-grid">
+                        <div class="emp-box">
+                            <label>Employee Name</label>
+                            <input type="text" id="employee_name" name="employee_name" readonly placeholder="Auto-filled">
+                        </div>
+                        <div class="emp-box">
+                            <label>Office / Department</label>
+                            <input type="text" id="office" name="office" placeholder="Enter office/department" required>
+                        </div>
+                        <div class="emp-box">
+                            <label>Position</label>
+                            <input type="text" id="position" name="position" placeholder="Enter position" required>
+                        </div>
+                    </div>
+
+                    <hr class="leave-divider">
+
+                    <div class="leave-section-title">Leave Details</div>
+                    <div class="grid-row cols-3">
+                        <div class="field">
+                            <label>Date of Filing</label>
+                            <input type="date" id="date_of_filing" name="date_of_filing" required>
+                        </div>
+                        <div class="field">
+                            <label>Type of Leave</label>
+                            <select id="type_of_leave" name="type_of_leave" required>
+                                <option value="">Select type of leave...</option>
+                                <option value="Vacation Leave">Vacation Leave</option>
+                                <option value="Sick Leave">Sick Leave</option>
+                                <option value="Maternity Leave">Maternity Leave</option>
+                                <option value="Paternity Leave">Paternity Leave</option>
+                                <option value="Special Privilege Leave">Special Privilege Leave</option>
+                                <option value="Solo Parent Leave">Solo Parent Leave</option>
+                                <option value="Mandatory / Forced Leave">Mandatory / Forced Leave</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Date of Leave (Duration)</label>
+                            <input type="date" id="date_of_leave" name="date_of_leave" required>
+                        </div>
+                    </div>
+
+                    <hr class="leave-divider">
+
+                    <div class="leave-footer">
+                        <a href="../pds/index.html" class="btn-cancel">Cancel</a>
+                        <button type="submit" class="btn-submit-leave">SUBMIT APPLICATION</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/leave-application.js"></script>
+</body>
+</html>

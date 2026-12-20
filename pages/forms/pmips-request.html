@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — PMIPS Entry Request</title>
+    <link rel="stylesheet" href="../../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../../assets/css/pds-forms.css">
+    <style>
+        .pmips-card-wrap {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+        }
+        .pmips-grid-top {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .pmips-grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 66%;
+            margin: 0 auto 2rem;
+        }
+        .pmips-item-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.75rem 1.25rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 145px;
+        }
+        .pmips-item-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.25rem;
+        }
+        .btn-pmips-req {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            background: #009c4d;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+        }
+        .btn-pmips-req:hover {
+            background: #008240;
+        }
+        .pmips-divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 1.5rem 0;
+        }
+        .pmips-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+        .btn-cancel {
+            padding: 0.65rem 1.4rem;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-submit-main {
+            padding: 0.65rem 1.65rem;
+            border: none;
+            border-radius: 8px;
+            background: #009c4d;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+        }
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.25rem;
+        }
+        .modal-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        textarea.pmips-textarea {
+            width: 100%;
+            min-height: 82px;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.875rem;
+            resize: vertical;
+            outline: none;
+        }
+        textarea.pmips-textarea:focus {
+            background: #ffffff;
+            border-color: #009c4d;
+            box-shadow: 0 0 0 3px rgba(0, 156, 77, 0.14);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebar-container"></div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-title">REQUEST FOR CANCELLATION / REVISION OF PMIPS' ENTRIES</div>
+                <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+            </header>
+
+            <main class="form-container">
+                <div class="section-pill">Request For Cancellation / Revision of PMIPS' Entries</div>
+                <div id="formAlert" class="form-alert"></div>
+
+                <div class="pmips-card-wrap">
+                    <div class="pmips-grid-top">
+                        <div class="pmips-item-card">
+                            <div class="pmips-item-title">BioID Entry</div>
+                            <button type="button" class="btn-pmips-req" data-category="BioID Entry">REQUEST</button>
+                        </div>
+                        <div class="pmips-item-card">
+                            <div class="pmips-item-title">Itinerary of Travel</div>
+                            <button type="button" class="btn-pmips-req" data-category="Itinerary of Travel">REQUEST</button>
+                        </div>
+                        <div class="pmips-item-card">
+                            <div class="pmips-item-title">Leave</div>
+                            <button type="button" class="btn-pmips-req" data-category="Leave">REQUEST</button>
+                        </div>
+                    </div>
+
+                    <div class="pmips-grid-bottom">
+                        <div class="pmips-item-card">
+                            <div class="pmips-item-title">Official Business</div>
+                            <button type="button" class="btn-pmips-req" data-category="Official Business">REQUEST</button>
+                        </div>
+                        <div class="pmips-item-card">
+                            <div class="pmips-item-title">Travel Order</div>
+                            <button type="button" class="btn-pmips-req" data-category="Travel Order">REQUEST</button>
+                        </div>
+                    </div>
+
+                    <hr class="pmips-divider">
+
+                    <div class="pmips-footer">
+                        <a href="../pds/index.html" class="btn-cancel">Cancel</a>
+                        <a href="../pds/index.html" class="btn-submit-main" style="text-decoration:none;">DONE</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Request Modal -->
+    <div class="modal-backdrop" id="pmipsModal">
+        <div class="modal-box">
+            <div class="modal-title" id="modalCategoryTitle">Request</div>
+
+            <form id="pmipsForm">
+                <input type="hidden" id="entry_category" name="entry_category">
+
+                <div class="modal-row">
+                    <div class="field">
+                        <label>Date of Change</label>
+                        <input type="date" id="entry_date" name="entry_date" required>
+                    </div>
+                    <div class="field">
+                        <label>Time</label>
+                        <input type="time" id="entry_time" name="entry_time">
+                    </div>
+                </div>
+
+                <div class="field" style="margin-bottom:1rem;">
+                    <label>Revision, if any (Otherwise, write CANCEL)</label>
+                    <textarea class="pmips-textarea" id="revision_or_cancel" name="revision_or_cancel" placeholder="Enter revised value or write CANCEL" required></textarea>
+                </div>
+
+                <div class="field" style="margin-bottom:1.25rem;">
+                    <label>Reason</label>
+                    <textarea class="pmips-textarea" id="reason" name="reason" placeholder="State the reason for cancellation or revision" required></textarea>
+                </div>
+
+                <hr class="pmips-divider" style="margin:1rem 0;">
+
+                <div class="pmips-footer">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-submit-main">SUBMIT APPLICATION</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/sidebar.js"></script>
+    <script src="../../assets/js/forms/pmips-request.js"></script>
+</body>
+</html>

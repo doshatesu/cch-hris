@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCH HRIS — Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Reusable Sidebar (loaded automatically by sidebar.js) -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-area">
+            <!-- Top Navbar -->
+            <header class="topbar">
+                <div class="topbar-title">HUMAN RESOURCE INFORMATION SYSTEM (HRIS)</div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <button class="icon-btn" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </button>
+                    <div class="nav-avatar" id="logoutBtn" title="Click to log out"></div>
+                </div>
+            </header>
+
+            <main class="dashboard-container">
+                <!-- Hero Profile Banner -->
+                <section class="profile-banner">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="empName">JUAN DELA CRUZ</div>
+                        <div class="profile-meta" id="empRole">MIS STAFF</div>
+                        <div class="profile-meta" id="empDept">MANAGEMENT INFORMATION SYSTEM OFFICE</div>
+                        <div class="profile-meta" id="empId">EMP-2024-0492</div>
+                        <div class="status-pill">
+                            <span class="status-dot">&#10003;</span>
+                            <span>Active Employee</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2x2 Main Grid -->
+                <section class="dashboard-grid">
+                    <!-- 1. REQUEST STATUS -->
+                    <div class="card">
+                        <h2 class="card-title">REQUEST STATUS</h2>
+                        <div class="request-list">
+                            <div class="request-item">
+                                <div class="req-left">
+                                    <div class="req-icon orange">&#128197;</div>
+                                    <div>
+                                        <div class="req-name">Application for Leave</div>
+                                        <div class="req-date">Filed December 08, 2026</div>
+                                    </div>
+                                </div>
+                                <span class="badge badge-pending">&#128337; Pending Approval</span>
+                            </div>
+
+                            <div class="request-item">
+                                <div class="req-left">
+                                    <div class="req-icon green">&#128188;</div>
+                                    <div>
+                                        <div class="req-name">Official Business Slip</div>
+                                        <div class="req-date">Replated November 24, 2026</div>
+                                    </div>
+                                </div>
+                                <span class="badge badge-approved">&#10003; Approved</span>
+                            </div>
+
+                            <div class="request-item">
+                                <div class="req-left">
+                                    <div class="req-icon blue">&#127915;</div>
+                                    <div>
+                                        <div class="req-name">Pass Slip</div>
+                                        <div class="req-date">Replated November 15, 2026</div>
+                                    </div>
+                                </div>
+                                <span class="badge badge-complete">&#10003; Completed</span>
+                            </div>
+                        </div>
+                        <button class="btn-outline" onclick="location.href='forms/leave-application.html'">View All Request</button>
+                    </div>
+
+                    <!-- 2. CALENDAR & UPCOMING SCHEDULE -->
+                    <div class="card">
+                        <h2 class="card-title">CALENDAR &amp; UPCOMING SCHEDULE</h2>
+                        <div class="calendar-layout">
+                            <div class="calendar-widget">
+                                <div class="cal-header">
+                                    <button class="cal-nav" id="prevMonth">&lsaquo;</button>
+                                    <div class="cal-selects">
+                                        <select id="calMonth"></select>
+                                        <select id="calYear"></select>
+                                    </div>
+                                    <button class="cal-nav" id="nextMonth">&rsaquo;</button>
+                                </div>
+                                <div class="cal-grid" id="calGrid"></div>
+                            </div>
+
+                            <div class="schedule-legend">
+                                <div class="legend-item">
+                                    <div class="legend-title">Shift Timings</div>
+                                    <div class="legend-time">08:00 AM - 05:00PM</div>
+                                </div>
+                                <div class="legend-item leave">
+                                    <div class="legend-title">Leave Days</div>
+                                    <div class="legend-time">08:00 AM - 05:00PM</div>
+                                </div>
+                                <div class="legend-item upcoming">
+                                    <div class="legend-title">Upcoming Schedule</div>
+                                    <div class="legend-time">08:00 AM - 05:00PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. DAILY TIME RECORD -->
+                    <div class="card">
+                        <h2 class="card-title">Daily Time Record</h2>
+                        <p class="card-subtitle">Attendance Summary - December 2026</p>
+                        <div class="dtr-stats">
+                            <div>
+                                <div class="dtr-stat-val">142.5 / 160 hrs</div>
+                                <div class="dtr-stat-lbl">Rendered</div>
+                            </div>
+                            <div>
+                                <div class="dtr-stat-val">18</div>
+                                <div class="dtr-stat-lbl">Days Present</div>
+                            </div>
+                            <div>
+                                <div class="dtr-stat-val">0</div>
+                                <div class="dtr-stat-lbl">Late / Undertime</div>
+                            </div>
+                            <div>
+                                <div class="dtr-stat-val">8.5</div>
+                                <div class="dtr-stat-lbl">Overtime</div>
+                            </div>
+                        </div>
+                        <div class="dtr-table-wrap">
+                            <div class="dtr-dates">
+                                <div>Dec 11</div>
+                                <div>Dec 10</div>
+                                <div>Dec 09</div>
+                            </div>
+                            <div class="dtr-box">
+                                <div class="dtr-col">IN</div>
+                                <div class="dtr-col">OUT</div>
+                            </div>
+                        </div>
+                        <button class="btn-outline" onclick="alert('Monthly Timesheet / DTR page coming soon.')">View Monthly Timesheet / DTR</button>
+                    </div>
+
+                    <!-- 4. ANNOUNCEMENTS & NOTICES -->
+                    <div class="card">
+                        <h2 class="card-title">Announcements &amp; Notices</h2>
+                        <div class="announcement-list">
+                            <div>
+                                <div class="announcement-title">Title</div>
+                                <div class="announcement-info">Info</div>
+                            </div>
+                            <div>
+                                <div class="announcement-title">Title</div>
+                                <div class="announcement-info">Info</div>
+                            </div>
+                            <div>
+                                <div class="announcement-title">Title</div>
+                                <div class="announcement-info">Info</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>
